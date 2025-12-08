@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}n8n Configuration - Guube{% endblock %}
+
+{% block content %}
+<h2>n8n Integration Configuration</h2>
+
+<div>
+    <h3>Webhook Endpoint</h3>
+    <p>Use this URL in your n8n workflow HTTP Request node:</p>
+    <code>https://your-domain.com/n8n/webhook/</code>
+</div>
+
+<div>
+    <h3>Recent Webhook Logs</h3>
+    <div>
+        {% if logs %}
+        {% for log in logs %}
+        <div>
+            <div>
+                <h4>{{ log.source }}</h4>
+                <span>{{ log.received_at }}</span>
+            </div>
+            <pre>{{ log.payload }}</pre>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No webhook logs found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Guube{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div>
+    <div>
+        <h3>{{ total_users }}</h3>
+        <p>Total Users</p>
+    </div>
+    <div>
+        <h3>{{ total_tickets }}</h3>
+        <p>Total Tickets</p>
+    </div>
+    <div>
+        <h3>{{ total_services }}</h3>
+        <p>Active Services</p>
+    </div>
+</div>
+
+<div>
+    <h3>Recent Tickets</h3>
+    <div>
+        {% if recent_tickets %}
+        {% for ticket in recent_tickets %}
+        <div>
+            <h4>{{ ticket.title }}</h4>
+            <p>{{ ticket.status|title }} - {{ ticket.service.name }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No recent tickets.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

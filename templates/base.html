@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Guube App{% endblock %}</title>
+</head>
+
+<body>
+    <header>
+        <h1>Guube Automation</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'ticket_list' %}">Tickets</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard_home' %}">Dashboard</a>
+            <a href="{% url 'n8n_config' %}">n8n Config</a>
+            <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+        <div>
+            {% for message in messages %}
+            <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </main>
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>

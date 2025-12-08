@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Tickets - Guube{% endblock %}
+
+{% block content %}
+<h2>Support Tickets</h2>
+
+<div>
+    {% if tickets %}
+    {% for ticket in tickets %}
+    <div>
+        <div>
+            <h4>{{ ticket.title }}</h4>
+            <span>{{ ticket.status|title }}</span>
+        </div>
+        <p>{{ ticket.description }}</p>
+        <p>Service: {{ ticket.service.name }}</p>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No tickets found.</p>
+    {% endif %}
+</div>
+{% endblock %}

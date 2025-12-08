@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Guube{% endblock %}
+
+{% block content %}
+<h2>Welcome to Guube Automation</h2>
+<p>Manage your services and tickets efficiently.</p>
+
+<h3>Available Services</h3>
+{% if services %}
+<div>
+    {% for service in services %}
+    <div>
+        <h4>{{ service.name }}</h4>
+        <p>{{ service.description }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No services available yet.</p>
+{% endif %}
+{% endblock %}
